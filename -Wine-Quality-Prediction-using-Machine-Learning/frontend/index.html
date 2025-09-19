@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wine Quality Predictor</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Wine Quality Predictor</h1>
+    <p>Enter the 11 chemical properties of the wine sample and click <strong>Predict</strong>.</p>
+
+    <form id="predict-form">
+      <div class="grid">
+        <!-- Labels and name attributes correspond to feature order used in model -->
+        <label>Fixed acidity<input type="number" step="any" name="fixed acidity" required></label>
+        <label>Volatile acidity<input type="number" step="any" name="volatile acidity" required></label>
+        <label>Citric acid<input type="number" step="any" name="citric acid" required></label>
+        <label>Residual sugar<input type="number" step="any" name="residual sugar" required></label>
+        <label>Chlorides<input type="number" step="any" name="chlorides" required></label>
+        <label>Free sulfur dioxide<input type="number" step="any" name="free sulfur dioxide" required></label>
+        <label>Total sulfur dioxide<input type="number" step="any" name="total sulfur dioxide" required></label>
+        <label>Density<input type="number" step="any" name="density" required></label>
+        <label>pH<input type="number" step="any" name="pH" required></label>
+        <label>Sulphates<input type="number" step="any" name="sulphates" required></label>
+        <label>Alcohol<input type="number" step="any" name="alcohol" required></label>
+      </div>
+
+      <div class="actions">
+        <button type="submit" id="predict-btn">Predict</button>
+        <button type="button" id="fill-example">Fill Example</button>
+      </div>
+
+      <div id="result" class="result" aria-live="polite"></div>
+    </form>
+
+    <footer>
+      <small>Model made from your uploaded joblib files. Make sure backend server is running at same origin.</small>
+    </footer>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
